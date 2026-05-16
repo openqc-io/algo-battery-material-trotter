@@ -1,0 +1,70 @@
+{
+  "slug": "battery-material-trotter",
+  "name": "Battery Material Simulation (Trotter)",
+  "version": "1.0.0",
+  "author": "openqc-team",
+  "license": "Apache-2.0",
+  "description": "Simulate time evolution of a simplified lithium-ion intercalation Hamiltonian using Trotter-Suzuki decomposition for battery research.",
+  "owner": "openqc",
+  "scope": "catalog",
+  "access": "open",
+  "implementation_mode": "catalog_synced",
+  "industries": [
+    "materials"
+  ],
+  "techniques": [
+    "gate"
+  ],
+  "difficulty": "advanced",
+  "computation_model": "gate",
+  "algorithm_type": "circuit",
+  "qubit_count": 4,
+  "min_qubits": 4,
+  "recommended_backends": [
+    "vortex-noiseless"
+  ],
+  "tags": [
+    "energy",
+    "materials",
+    "chemistry",
+    "trotter",
+    "simulation"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "time": {
+        "type": "number",
+        "description": "Evolution time (default 1.0)"
+      },
+      "steps": {
+        "type": "integer",
+        "description": "Trotter steps (default 4)"
+      },
+      "coupling": {
+        "type": "number",
+        "description": "Lattice coupling strength (default 0.5)"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "final_state_distribution": {
+        "type": "object"
+      },
+      "trotter_fidelity_estimate": {
+        "type": "number"
+      }
+    }
+  },
+  "template_path": "template.py",
+  "status": "available",
+  "metadata": {
+    "year_introduced": null,
+    "source": "ported from in-image builtin",
+    "academic_intro": "Can quantum computing design better batteries? This template simulates electron dynamics in a lithium-ion lattice \u2014 the quantum chemistry behind next-generation energy storage.",
+    "expected_takeaway": "You will see how Trotter decomposition approximates time evolution of a material Hamiltonian, with fidelity depending on step count."
+  }
+}
