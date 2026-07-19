@@ -17,7 +17,7 @@ class AlgorithmTemplate:
             "type": "circuit",
             "backend_id": backend,
             "provider": "vortex",
-            "qasm": _build_trotter_material_circuit(
+            "qasm_code": _build_trotter_material_circuit(
                 input_data.get("time", 1.0),
                 input_data.get("steps", 4),
                 input_data.get("coupling", 0.5),
